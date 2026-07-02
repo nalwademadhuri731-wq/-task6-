@@ -1,0 +1,25 @@
+/* StarRating Styles */
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.star-rating__stars {
+  display: flex;
+  gap: 1px;
+}
+
+.star-rating--sm .star { font-size: 0.85rem; }
+.star-rating--md .star { font-size: 1.1rem; }
+.star-rating--lg .star { font-size: 1.4rem; }
+
+.star--full { color: #f59e0b; }
+.star--half { color: #f59e0b; }
+.star--empty { color: var(--border-color); }
+
+.star-rating__count {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-left: 0.15rem;
+}

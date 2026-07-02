@@ -1,0 +1,317 @@
+/* ProductDetailPage Styles */
+.detail-page {
+  padding: 2rem 0 4rem;
+}
+
+/* ── Breadcrumb ── */
+.detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.detail-breadcrumb__link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.detail-breadcrumb__link:hover {
+  color: var(--color-primary);
+}
+
+.detail-breadcrumb__sep {
+  color: var(--text-muted);
+}
+
+.detail-breadcrumb__current {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ── Grid ── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ── Image Panel ── */
+.detail-image-panel {
+  position: sticky;
+  top: 6rem;
+}
+
+.detail-image-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.detail-image-wrap:hover {
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+.detail-image-wrap--zoomed {
+  cursor: zoom-out;
+}
+
+.detail-image-wrap--zoomed .detail-image {
+  transform: scale(1.4);
+}
+
+.detail-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  transition: transform var(--transition-slow);
+}
+
+.detail-image-zoom-hint {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  background: var(--glass-bg);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Info Panel ── */
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.detail-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary);
+  background: rgba(124,58,237,0.1);
+  padding: 0.3rem 0.875rem;
+  border-radius: var(--radius-full);
+}
+
+.detail-title {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.detail-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.detail-rating-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.detail-price-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.detail-price {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 900;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.detail-shipping {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #10b981;
+  background: rgba(16,185,129,0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.detail-description__title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.detail-description p {
+  font-size: 0.925rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* ── Quantity ── */
+.detail-quantity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.detail-quantity__label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.detail-quantity__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.25rem;
+}
+
+.detail-qty-btn {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-qty-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--color-primary);
+}
+
+.detail-qty-value {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* ── Actions ── */
+.detail-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.detail-cart-btn {
+  transition: all var(--transition-normal);
+}
+
+.detail-cart-btn--success {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  box-shadow: 0 6px 20px rgba(16,185,129,0.4) !important;
+}
+
+.detail-wishlist-btn {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-normal);
+}
+
+.detail-wishlist-btn:hover {
+  border-color: var(--color-secondary);
+  transform: scale(1.05);
+}
+
+.detail-wishlist-btn--active {
+  border-color: var(--color-secondary);
+  background: rgba(236,72,153,0.08);
+}
+
+/* ── Trust Badges ── */
+.detail-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.detail-trust__badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+}
+
+/* ── Error state ── */
+.detail-error {
+  min-height: 60vh;
+}
+
+/* ── Back button ── */
+.detail-back {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .detail-image-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-price {
+    font-size: 1.75rem;
+  }
+
+  .detail-actions {
+    flex-direction: column;
+  }
+
+  .detail-wishlist-btn {
+    width: 100%;
+  }
+}

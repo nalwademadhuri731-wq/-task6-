@@ -1,0 +1,102 @@
+/* PriceFilter Styles */
+.price-filter {
+  padding: 0.5rem 0;
+}
+
+.price-filter__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.price-filter__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.price-filter__values {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: rgba(124,58,237,0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.price-filter__track-wrap {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Track background */
+.price-filter__track-wrap::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 2px;
+}
+
+/* Active track fill */
+.price-filter__track-fill {
+  position: absolute;
+  height: 4px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.price-filter__slider {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  outline: none;
+  pointer-events: none;
+}
+
+.price-filter__slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid var(--color-primary);
+  cursor: pointer;
+  pointer-events: all;
+  box-shadow: 0 2px 8px rgba(124,58,237,0.35);
+  transition: all var(--transition-fast);
+}
+
+.price-filter__slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(124,58,237,0.5);
+}
+
+.price-filter__slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid var(--color-primary);
+  cursor: pointer;
+  pointer-events: all;
+  box-shadow: 0 2px 8px rgba(124,58,237,0.35);
+}
+
+.price-filter__bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
